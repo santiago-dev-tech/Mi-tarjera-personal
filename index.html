@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta Digital - Santiago Osorio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="info-side">
+            <div class="profile-photo-container">
+                <img src="foto perfil.jpeg" alt="Santiago Osorio Gallo" class="profile-photo">
+            </div>
+            
+            <h1 class="name">SANTIAGO OSORIO <br> GALLO</h1>
+            <p class="role">Técnico en Soporte de Sistemas</p>
+            
+            <div class="contact-details">
+                <p><i class="fas fa-phone-alt"></i> +57 301 193 6006</p>
+                <div class="email-row">
+                    <i class="fas fa-envelope"></i>
+                    <span id="myEmail">santiosorio165@gmail.com</span>
+                    <button onclick="copiarCorreo()" class="copy-link">Copiar</button>
+                </div>
+                <p><i class="fas fa-map-marker-alt"></i> Medellín, Colombia</p>
+            </div>
+        </div>
+
+        <div class="wave-divider"></div>
+
+        <div class="skills-side">
+            <h2 class="skills-title">CAPACIDADES TÉCNICAS</h2>
+            <ul class="skills-list">
+                <li><i class="fas fa-tools"></i> Mantenimiento de PC y Portátiles</li>
+                <li><i class="fas fa-globe"></i> Administración de Páginas Web</li>
+                <li><i class="fas fa-laptop"></i> Herramientas Ofimáticas</li>
+                <li><i class="fas fa-network-wired"></i> Implementación de Redes</li>
+            </ul>
+            <div class="motto-container">
+                <p>Orden y Responsabilidad en el Desempeño</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copiarCorreo() {
+            const email = document.getElementById("myEmail").innerText;
+            navigator.clipboard.writeText(email).then(() => {
+                alert("¡Correo copiado!");
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+:root {
+    --dark-bg: #1a1a1a;
+    --accent-blue: #00bcd4;
+    --text-gray: #555;
+    --white: #ffffff;
+}
+
+body {
+    background-color: #e0e0e0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.card {
+    display: flex;
+    width: 800px; /* Un poco más ancha para dar más espacio */
+    height: 420px;
+    background-color: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- LADO IZQUIERDO: MÁS ESPACIO --- */
+.info-side {
+    flex: 1.4; /* Aumentamos el peso de la parte blanca */
+    padding: 30px 60px 30px 40px; /* Aumentamos el padding derecho a 60px */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+}
+
+.profile-photo-container {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--accent-blue);
+    margin-bottom: 20px;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.name {
+    font-size: 1.9rem;
+    line-height: 1.1;
+    color: #222;
+    margin: 0;
+    text-transform: uppercase;
+    font-weight: 900;
+    white-space: nowrap; /* Evita que el nombre se corte con la línea */
+}
+
+/* --- LA LÍNEA AZUL CORREGIDA --- */
+.wave-divider {
+    position: absolute;
+    left: 52%; /* Movido del 45% al 52% para alejarlo del botón */
+    height: 100%;
+    width: 120px;
+    background-color: var(--dark-bg);
+    transform: skewX(-12deg); /* Inclinación un poco más pronunciada */
+    border-left: 10px solid var(--accent-blue);
+    z-index: 1;
+}
+
+/* --- LADO DERECHO: AJUSTADO --- */
+.skills-side {
+    flex: 0.8; /* Reducimos un poco la parte negra */
+    background-color: var(--dark-bg);
+    color: var(--white);
+    padding: 60px 40px 40px 80px; /* Más espacio a la izquierda para compensar el skew */
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+}
+
+.email-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-gray);
+    font-size: 0.95rem;
+    margin: 12px 0;
+    position: relative; /* Asegura que el botón esté sobre el divisor si es necesario */
+}
+
+.copy-link {
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    flex-shrink: 0; /* Evita que el botón se haga pequeño si hay poco espacio */
+}
+
+/* El resto de los estilos (skills-list, motto, etc.) se mantienen igual */
+.skills-title { color: var(--accent-blue); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 25px; }
+.skills-list { list-style: none; padding: 0; margin: 0; }
+.skills-list li { margin-bottom: 15px; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }
+.contact-details p { display: flex; align-items: center; gap: 12px; color: var(--text-gray); font-size: 0.95rem; margin: 12px 0; }
+.contact-details i { color: var(--accent-blue); width: 20px; text-align: center; }
+.motto-container { margin-top: auto; text-align: center; border-top: 1px solid #333; padding-top: 15px; }
+.motto-container p { font-size: 0.85rem; color: #888; font-style: italic; margin: 0; }
